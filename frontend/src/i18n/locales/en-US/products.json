@@ -1,0 +1,12 @@
+{
+  "title": "Product Catalog",
+  "sku": "SKU",
+  "name": "Product Name",
+  "category": "Category",
+  "currentQuantity": "Current Qty",
+  "minStockLevel": "Min Stock",
+  "unitCost": "Unit Cost",
+  "salePrice": "Sale Price",
+  "statusLow": "Critical",
+  "statusHealthy": "Healthy"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Catálogo de Produtos",
+  "sku": "SKU",
+  "name": "Nome do Produto",
+  "category": "Categoria",
+  "currentQuantity": "Qtd. Atual",
+  "minStockLevel": "Estoque Mínimo",
+  "unitCost": "Custo Unitário",
+  "salePrice": "Preço de Venda",
+  "statusLow": "Crítico",
+  "statusHealthy": "Normal"
+}

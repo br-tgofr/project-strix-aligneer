@@ -1,0 +1,35 @@
+{
+  "greeting": "Hello, {{name}}",
+  "greetingSubtitle": "Here is your inventory operational summary for today.",
+  "kpis": {
+    "totalValueTitle": "Total Inventory Value",
+    "totalValueDelta": "+12.4% vs. last month",
+    "lowStockTitle": "Low Stock Alerts",
+    "lowStockSubtitle": "{{count}} critical items",
+    "lowStockAction": "Immediate restock",
+    "totalItemsTitle": "Total Monthly Items",
+    "totalItemsDelta": "+8.1% stock turnover"
+  },
+  "charts": {
+    "categoryTitle": "Category Distribution",
+    "categorySubtitle": "Share of total inventory volume",
+    "movementsTitle": "Inbound vs. Outbound",
+    "movementsSubtitle": "Comparative stock movement flow",
+    "inboundLegend": "Inbound",
+    "outboundLegend": "Outbound",
+    "periods": {
+      "week": "Week",
+      "month": "Month",
+      "year": "Year"
+    }
+  },
+  "quickActions": {
+    "badge": "Stock Assistant",
+    "title": "Quick Actions",
+    "description": "Run frequent operations or review items below minimum stock.",
+    "registerInbound": "Record Inbound",
+    "registerOutbound": "Record Outbound",
+    "newProduct": "Add Product",
+    "criticalAlert": "{{count}} products need restocking this week."
+  }
+}

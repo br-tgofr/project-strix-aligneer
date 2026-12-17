@@ -1,0 +1,8 @@
+{
+  "title": "Movimentações de Estoque",
+  "inbound": "Entrada",
+  "outbound": "Saída",
+  "quantity": "Quantidade",
+  "reason": "Motivo",
+  "referenceDocument": "Documento de Referência"
+}

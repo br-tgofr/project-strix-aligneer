@@ -1,0 +1,8 @@
+{
+  "title": "Stock Movements",
+  "inbound": "Inbound",
+  "outbound": "Outbound",
+  "quantity": "Quantity",
+  "reason": "Reason",
+  "referenceDocument": "Reference Document"
+}

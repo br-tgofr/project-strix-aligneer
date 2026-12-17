@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Strix ERP Estoque",
+    "slug": "strix-erp-estoque",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {}
+  }
+}
