@@ -1,38 +1,38 @@
-# Strix ERP — Gestão de Estoque de Produtos
+# Strix ERP — Inventory & Stock Management
 
-ERP de Gestão de Estoque com arquitetura limpa e escalável em **monorepo separado**, combinando **Python (FastAPI)** no backend e **React Native (Expo + TypeScript)** multiplataforma (Web e Mobile) no frontend.
+Inventory Management ERP built with a clean, scalable **separated monorepo** architecture, combining **Python (FastAPI)** on the backend and **React Native (Expo + TypeScript)** cross-platform (Web & Mobile) on the frontend.
 
 ---
 
-## Estrutura do Projeto
+## Project Structure
 
 ```text
 .
-├── backend/       # API REST em Python (FastAPI, Pydantic v2, Arquitetura Hexagonal)
-├── frontend/      # App React Native (Expo + TypeScript, i18n modular, Aurora UI + Bento Box)
-├── docs/          # Base de conhecimento (arquitetura, convenções, design system, regras)
-├── dev.sh         # Script unificado para subir Backend e Frontend juntos
-└── .gitignore     # Regras de segurança e arquivos ignorados
+├── backend/       # Python REST API (FastAPI, Pydantic v2, Hexagonal Architecture)
+├── frontend/      # React Native App (Expo + TypeScript, modular i18n, Aurora UI + Bento Box)
+├── docs/          # Knowledge base (architecture, conventions, design system, business rules)
+├── dev.sh         # Unified script to run Backend and Frontend together
+└── .gitignore     # Security rules and ignored files
 ```
 
 ---
 
-## Stack Tecnológica
+## Tech Stack
 
-- **Backend:** Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy, Argon2 (`argon2-cffi`), JWT (`PyJWT`), middleware de `correlation_id` em todos os logs e respostas.
-- **Frontend:** React Native (Expo SDK 52), TypeScript (`strict`), `i18next` / `react-i18next` (`pt-BR` e `en-US` separados por funcionalidade), `react-native-svg`, `expo-linear-gradient`.
-- **Design System:** Bento Box com cantos arredondados (`24px`–`28px`), Aurora UI pastel e controles em pílula (*pill-shaped*).
-
----
-
-## Pré-requisitos
-
-- **Python** 3.11+
-- **Node.js** 20+ e `npm`
+- **Backend:** Python 3.9+, FastAPI, Pydantic v2, PyMongo (MongoDB Atlas / local) with in-memory fallback, Argon2 (`argon2-cffi`), JWT (`PyJWT`), and `correlation_id` middleware across all logs and HTTP responses.
+- **Frontend:** React Native (Expo SDK 52), TypeScript (`strict`), `i18next` / `react-i18next` (`pt-BR` and `en-US` split by feature), `react-native-svg`, `expo-linear-gradient`.
+- **Design System:** Bento Box with rounded corners (`24px`–`28px`), pastel Aurora UI background, and pill-shaped navigation controls.
 
 ---
 
-## Instalação Inicial (primeira vez)
+## Prerequisites
+
+- **Python** 3.9+
+- **Node.js** 20+ and `npm`
+
+---
+
+## Initial Setup (First Run)
 
 ### 1. Backend
 
@@ -41,7 +41,7 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env.local  # Caso ainda não exista
+cp .env.example .env.local  # If not created yet
 ```
 
 ### 2. Frontend
@@ -49,40 +49,49 @@ cp .env.example .env.local  # Caso ainda não exista
 ```bash
 cd frontend
 npm install
-cp .env.example .env.local  # Caso ainda não exista
+cp .env.example .env.local  # If not created yet
+```
+
+### 3. Seed MongoDB (Optional)
+
+If `MONGODB_URI` is configured in `.env.local`, populate initial sample data with:
+
+```bash
+cd backend
+.venv/bin/python seed_db.py --reset
 ```
 
 ---
 
-## Execução Rápida (`dev.sh`)
+## Quick Start (`dev.sh`)
 
-Na raiz do projeto, execute:
+From the repository root, run:
 
 ```bash
-# Sobe Backend (porta 8000) + Frontend Expo Web
+# Start Backend (port 8000) + Frontend Expo Web
 ./dev.sh
 
-# Ou para abrir o Expo em modo Mobile (QR Code / Simulador)
+# Or start Expo in Mobile mode (QR Code / Simulator)
 ./dev.sh --mobile
 ```
 
-Pressione `Ctrl+C` para encerrar ambos os processos com segurança.
+Press `Ctrl+C` to gracefully stop both servers.
 
-### Endpoints Úteis (Local)
+### Useful Local Endpoints
 
 - **Healthcheck:** `http://localhost:8000/api/v1/health`
-- **Documentação Swagger:** `http://localhost:8000/api/v1/docs`
+- **Swagger Docs:** `http://localhost:8000/api/v1/docs`
 
-### Credenciais Locais
+### Local Credentials
 
-- Definidas pelas variáveis `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` em `backend/.env.local` *(nunca utilize credenciais de desenvolvimento em produção)*.
+- Configured via `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `backend/.env.local` *(never use development credentials in production)*.
 
 ---
 
-## Documentação (`/docs`)
+## Documentation (`/docs`)
 
-- [Arquitetura do Sistema](docs/architecture.md)
-- [Convenções e Padrões de Código](docs/conventions.md)
+- [System Architecture](docs/architecture.md)
+- [Code Conventions & Standards](docs/conventions.md)
 - [Design System (Aurora UI + Bento Box)](docs/design_system.md)
-- [Regras de Negócio do ERP](docs/business_rules.md)
-- [Guia de Setup Detalhado](docs/setup_guide.md)
+- [ERP Business Rules](docs/business_rules.md)
+- [Detailed Setup Guide](docs/setup_guide.md)
