@@ -1,0 +1,21 @@
+{
+  "title": "Movimentações de Estoque",
+  "subtitle": "Histórico recente de entradas e saídas",
+  "inbound": "Entrada",
+  "outbound": "Saída",
+  "all": "Todas",
+  "product": "Produto",
+  "quantity": "Quantidade",
+  "reason": "Motivo",
+  "reasonPlaceholder": "Ex: Compra de fornecedor, venda ou ajuste",
+  "referenceDocument": "Documento (opcional)",
+  "referencePlaceholder": "Ex: NF-1042",
+  "empty": "Nenhuma movimentação registrada para este filtro.",
+  "modal": {
+    "inboundTitle": "Registrar Entrada de Estoque",
+    "outboundTitle": "Registrar Saída de Estoque",
+    "selectProduct": "Selecione o produto",
+    "submitMovement": "Confirmar Movimentação",
+    "validationError": "Selecione um produto, informe quantidade > 0 e um motivo."
+  }
+}
