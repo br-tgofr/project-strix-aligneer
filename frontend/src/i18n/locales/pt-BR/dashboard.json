@@ -1,0 +1,47 @@
+{
+  "greeting": "Olá, {{name}}",
+  "greetingSubtitle": "Aqui está o resumo operacional do seu estoque hoje.",
+  "kpis": {
+    "totalValueTitle": "Valor Total em Estoque",
+    "totalValueDelta": "+12,4% vs. mês anterior",
+    "lowStockTitle": "Alertas de Estoque Baixo",
+    "lowStockSubtitle": "{{count}} itens críticos",
+    "lowStockAction": "Reposição imediata",
+    "totalItemsTitle": "Total de Itens no Mês",
+    "totalItemsDelta": "+8,1% giro de estoque"
+  },
+  "charts": {
+    "categoryTitle": "Distribuição por Categoria",
+    "categorySubtitle": "Participação no volume total",
+    "movementsTitle": "Entradas vs. Saídas",
+    "movementsSubtitle": "Fluxo comparativo de movimentações",
+    "inboundLegend": "Entradas",
+    "outboundLegend": "Saídas",
+    "periods": {
+      "week": "Semana",
+      "month": "Mês",
+      "year": "Ano"
+    }
+  },
+  "quickActions": {
+    "badge": "Assistente de Estoque",
+    "title": "Ações Rápidas",
+    "description": "Execute operações frequentes ou revise itens abaixo do mínimo.",
+    "registerInbound": "Registrar Entrada",
+    "registerOutbound": "Registrar Saída",
+    "newProduct": "Cadastrar Produto",
+    "criticalAlert": "{{count}} produtos precisam de reposição esta semana."
+  },
+  "notifications": {
+    "title": "Alertas de Estoque",
+    "empty": "Nenhum produto em nível crítico no momento.",
+    "restockAction": "Repor",
+    "currentVsMin": "Atual: {{current}} / Mín: {{min}}"
+  },
+  "suppliers": {
+    "title": "Fornecedores Homologados",
+    "subtitle": "Parceiros ativos vinculados às categorias de estoque",
+    "categoryLabel": "Categoria principal",
+    "leadTime": "Prazo médio: {{days}} dias"
+  }
+}

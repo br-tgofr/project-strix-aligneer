@@ -1,0 +1,25 @@
+{
+  "appName": "Strix ERP",
+  "appSubtitle": "Gestão Inteligente de Estoque",
+  "nav": {
+    "overview": "Visão Geral",
+    "products": "Produtos",
+    "movements": "Movimentações",
+    "suppliers": "Fornecedores"
+  },
+  "actions": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "searchPlaceholder": "Buscar SKU, produto ou categoria...",
+    "notifications": "Notificações",
+    "logout": "Sair"
+  },
+  "language": {
+    "ptBR": "PT-BR",
+    "enUS": "EN-US"
+  },
+  "errors": {
+    "generic": "Ocorreu um erro inesperado. Tente novamente.",
+    "network": "Não foi possível conectar ao servidor."
+  }
+}
