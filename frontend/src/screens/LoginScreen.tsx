@@ -23,10 +23,6 @@ interface LoginScreenProps {
   onLoginSuccess: (user: AuthUser, token: string) => void;
 }
 
-const DEMO_EMAIL = process.env.EXPO_PUBLIC_DEMO_EMAIL ?? '';
-const DEMO_PASSWORD = process.env.EXPO_PUBLIC_DEMO_PASSWORD ?? '';
-const HAS_DEMO_CREDENTIALS = Boolean(DEMO_EMAIL && DEMO_PASSWORD);
-
 export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const { t: tAuth } = useTranslation('auth');
   const { t: tCommon } = useTranslation('common');
@@ -35,12 +31,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const handleQuickFill = () => {
-    setEmail(DEMO_EMAIL);
-    setPassword(DEMO_PASSWORD);
-    setErrorMessage(null);
-  };
 
   const handleSubmit = async () => {
     if (!email.trim() || !password.trim()) {
@@ -138,14 +128,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                   <Text style={styles.submitText}>{tAuth('submitButton')}</Text>
                 )}
               </Pressable>
-
-              {HAS_DEMO_CREDENTIALS ? (
-                <View style={styles.demoFooter}>
-                  <Pressable onPress={handleQuickFill}>
-                    <Text style={styles.demoLink}>{tAuth('demoQuickFill')}</Text>
-                  </Pressable>
-                </View>
-              ) : null}
             </BentoCard>
           </View>
         </ScrollView>
@@ -252,20 +234,5 @@ const styles = StyleSheet.create({
   },
   disabled: {
     opacity: 0.65,
-  },
-  demoFooter: {
-    marginTop: 20,
-    alignItems: 'center',
-    gap: 6,
-  },
-  demoHint: {
-    fontSize: 12,
-    color: themeTokens.colors.textMuted,
-    textAlign: 'center',
-  },
-  demoLink: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#2563EB',
   },
 });
