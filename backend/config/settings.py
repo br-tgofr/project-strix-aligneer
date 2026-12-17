@@ -2,10 +2,11 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import List
+from typing import List, Union
 
 from pydantic import field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
+from typing_extensions import Annotated
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,24 +21,36 @@ class AppSettings(BaseSettings):
     api_prefix: str = "/api/v1"
     log_level: str = "INFO"
 
-    cors_origins: List[str] = [
+    cors_origins: Annotated[List[str], NoDecode] = [
         "http://localhost:8081",
         "http://localhost:19006",
         "http://localhost:3000",
     ]
 
     database_url: str = "sqlite+aiosqlite:///./erp_stock.db"
+    mongodb_username: str = ""
+    mongodb_password: str = ""
+    mongodb_uri: str = ""
+    mongodb_db_name: str = "strix_erp"
+    mongodb_auth_source: str = ""
+    mongodb_auth_mechanism: str = ""
 
     jwt_secret_key: str
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = 60
 
     seed_admin_email: str = "admin@erpestoque.local"
-    seed_admin_password: str = "Admin@123"
+    seed_admin_password: str = ""
     seed_admin_name: str = "Administrador ERP"
 
     model_config = SettingsConfigDict(
-        env_file=(str(BASE_DIR / ".env"), str(BASE_DIR / ".env.local")),
+        env_file=(
+            str(BASE_DIR.parent / ".env"),
+            str(BASE_DIR.parent / ".env.local"),
+            str(BASE_DIR.parent / "frontend" / ".env.local"),
+            str(BASE_DIR / ".env"),
+            str(BASE_DIR / ".env.local"),
+        ),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
@@ -45,7 +58,7 @@ class AppSettings(BaseSettings):
 
     @field_validator("cors_origins", mode="before")
     @classmethod
-    def parse_cors_origins(cls, value: str | List[str]) -> List[str]:
+    def parse_cors_origins(cls, value: Union[str, List[str]]) -> List[str]:
         """Support comma-separated CORS origins in environment variables."""
         if isinstance(value, str):
             return [origin.strip() for origin in value.split(",") if origin.strip()]

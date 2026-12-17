@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 
-@dataclass(slots=True)
+@dataclass
 class Product:
     """Domain entity representing an inventory product."""
 

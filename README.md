@@ -73,12 +73,9 @@ Pressione `Ctrl+C` para encerrar ambos os processos com segurança.
 - **Healthcheck:** `http://localhost:8000/api/v1/health`
 - **Documentação Swagger:** `http://localhost:8000/api/v1/docs`
 
-### Credenciais de Demonstração (Local)
+### Credenciais Locais
 
-- **E-mail:** `admin@erpestoque.local`
-- **Senha:** `Admin@123`
-
-*(Configuradas em `backend/.env.local` — nunca utilize credenciais de desenvolvimento em produção.)*
+- Definidas pelas variáveis `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` em `backend/.env.local` *(nunca utilize credenciais de desenvolvimento em produção)*.
 
 ---
 

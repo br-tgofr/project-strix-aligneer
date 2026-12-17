@@ -31,5 +31,17 @@
     "registerOutbound": "Registrar Saída",
     "newProduct": "Cadastrar Produto",
     "criticalAlert": "{{count}} produtos precisam de reposição esta semana."
+  },
+  "notifications": {
+    "title": "Alertas de Estoque",
+    "empty": "Nenhum produto em nível crítico no momento.",
+    "restockAction": "Repor",
+    "currentVsMin": "Atual: {{current}} / Mín: {{min}}"
+  },
+  "suppliers": {
+    "title": "Fornecedores Homologados",
+    "subtitle": "Parceiros ativos vinculados às categorias de estoque",
+    "categoryLabel": "Categoria principal",
+    "leadTime": "Prazo médio: {{days}} dias"
   }
 }

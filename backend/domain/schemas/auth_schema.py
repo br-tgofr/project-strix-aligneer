@@ -1,14 +1,16 @@
 from __future__ import annotations
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, Field
 
 from domain.entities.user import UserRole
+
+EMAIL_PATTERN = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
 
 class LoginRequest(BaseModel):
     """Payload for user authentication."""
 
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=254, pattern=EMAIL_PATTERN)
     password: str = Field(min_length=6, max_length=128)
 
 
@@ -17,7 +19,7 @@ class UserResponse(BaseModel):
 
     id: str
     full_name: str
-    email: EmailStr
+    email: str
     role: UserRole
 
 

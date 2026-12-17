@@ -1,9 +1,11 @@
 from __future__ import annotations
 
-import uuid
-from decimal import Decimal
 from typing import Dict, List
 
+from adapters.persistence.seed_data import (
+    build_seed_movements,
+    build_seed_products,
+)
 from config.settings import get_settings
 from domain.entities.product import Product
 from domain.entities.stock_movement import MovementType, StockMovement
@@ -54,66 +56,9 @@ class InMemoryProductRepository:
         self._seed_initial_products()
 
     def _seed_initial_products(self) -> None:
-        initial_items = [
-            Product(
-                id="prd-001",
-                sku="ELC-MON-27",
-                name="Monitor Profissional 27\" 4K IPS",
-                category_id="Eletrônicos",
-                unit_cost=Decimal("1450.00"),
-                sale_price=Decimal("2199.90"),
-                current_quantity=42,
-                min_stock_level=10,
-                unit_of_measure="UN",
-            ),
-            Product(
-                id="prd-002",
-                sku="PER-TEC-MEC",
-                name="Teclado Mecânico Sem Fio ABNT2",
-                category_id="Periféricos",
-                unit_cost=Decimal("280.00"),
-                sale_price=Decimal("449.90"),
-                current_quantity=8,
-                min_stock_level=15,
-                unit_of_measure="UN",
-            ),
-            Product(
-                id="prd-003",
-                sku="CAB-USB-C2M",
-                name="Cabo USB-C Blindado 2m 100W",
-                category_id="Acessórios",
-                unit_cost=Decimal("24.50"),
-                sale_price=Decimal("59.90"),
-                current_quantity=180,
-                min_stock_level=40,
-                unit_of_measure="UN",
-            ),
-            Product(
-                id="prd-004",
-                sku="MOB-CAD-ERG",
-                name="Cadeira Ergonômica Mesh Pro",
-                category_id="Mobiliário",
-                unit_cost=Decimal("890.00"),
-                sale_price=Decimal("1490.00"),
-                current_quantity=4,
-                min_stock_level=6,
-                unit_of_measure="UN",
-            ),
-        ]
-        for item in initial_items:
+        for item in build_seed_products():
             self._products[item.id] = item
-
-        self._movements.append(
-            StockMovement(
-                id=str(uuid.uuid4()),
-                product_id="prd-001",
-                movement_type=MovementType.IN,
-                quantity=42,
-                reason="Initial inventory balance",
-                performed_by="usr-admin-001",
-                reference_document="NF-0001",
-            )
-        )
+        self._movements.extend(build_seed_movements())
 
     async def list_all(self, search: str | None = None) -> List[Product]:
         products = [p for p in self._products.values() if p.is_active]

@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { BentoCard } from '../theme/BentoCard';
 import { themeTokens } from '../theme/tokens';
@@ -10,14 +10,42 @@ interface QuickActionsCardProps {
   onActionPress?: (action: 'inbound' | 'outbound' | 'newProduct') => void;
 }
 
+const USE_NATIVE_DRIVER = Platform.OS !== 'web';
+
 export const QuickActionsCard: React.FC<QuickActionsCardProps> = ({
   lowStockCount,
   onActionPress,
 }) => {
   const { t } = useTranslation('dashboard');
+  const pulseAnim = useRef(new Animated.Value(1)).current;
+
+  useEffect(() => {
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulseAnim, {
+          toValue: 1.025,
+          duration: 1400,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: USE_NATIVE_DRIVER,
+        }),
+        Animated.timing(pulseAnim, {
+          toValue: 1,
+          duration: 1400,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: USE_NATIVE_DRIVER,
+        }),
+      ])
+    );
+    loop.start();
+    return () => loop.stop();
+  }, [pulseAnim]);
 
   return (
-    <BentoCard gradientColors={themeTokens.gradients.darkAssistant} style={styles.card}>
+    <BentoCard
+      gradientColors={themeTokens.gradients.darkAssistant}
+      style={styles.card}
+      delayMs={240}
+    >
       <View style={styles.badge}>
         <Text style={styles.badgeText}>{t('quickActions.badge')}</Text>
       </View>
@@ -25,11 +53,11 @@ export const QuickActionsCard: React.FC<QuickActionsCardProps> = ({
       <Text style={styles.title}>{t('quickActions.title')}</Text>
       <Text style={styles.description}>{t('quickActions.description')}</Text>
 
-      <View style={styles.alertBox}>
+      <Animated.View style={[styles.alertBox, { transform: [{ scale: pulseAnim }] }]}>
         <Text style={styles.alertText}>
           {t('quickActions.criticalAlert', { count: lowStockCount })}
         </Text>
-      </View>
+      </Animated.View>
 
       <View style={styles.actionsList}>
         <Pressable

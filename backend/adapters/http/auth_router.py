@@ -5,8 +5,8 @@ import logging
 from fastapi import APIRouter, Depends
 
 from adapters.http.dependencies import get_user_repository
-from adapters.persistence.in_memory_repositories import InMemoryUserRepository
 from config.settings import get_settings
+from domain.ports.user_repository import UserRepositoryPort
 from domain.schemas.auth_schema import LoginRequest, TokenResponse, UserResponse
 from exception.domain_exceptions import AuthenticationException
 from security.auth_dependencies import AuthenticatedUser, get_current_user
@@ -20,7 +20,7 @@ logger = logging.getLogger("adapters.http.auth_router")
 @auth_router.post("/login", response_model=TokenResponse)
 async def login(
     payload: LoginRequest,
-    user_repository: InMemoryUserRepository = Depends(get_user_repository),
+    user_repository: UserRepositoryPort = Depends(get_user_repository),
 ) -> TokenResponse:
     """Authenticate user credentials and issue a JWT access token."""
     user = await user_repository.get_by_email(payload.email)

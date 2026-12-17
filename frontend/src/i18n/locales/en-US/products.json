@@ -1,5 +1,7 @@
 {
   "title": "Product Catalog",
+  "subtitle": "{{count}} active items in inventory",
+  "newProductButton": "+ New Product",
   "sku": "SKU",
   "name": "Product Name",
   "category": "Category",
@@ -7,6 +9,17 @@
   "minStockLevel": "Min Stock",
   "unitCost": "Unit Cost",
   "salePrice": "Sale Price",
+  "initialQuantity": "Initial Qty",
+  "unitOfMeasure": "Unit",
   "statusLow": "Critical",
-  "statusHealthy": "Healthy"
+  "statusHealthy": "Healthy",
+  "empty": "No products found matching your search.",
+  "quickInbound": "+ Inbound",
+  "quickOutbound": "- Outbound",
+  "modal": {
+    "createTitle": "Register New Product",
+    "createSubtitle": "Add an item to the catalog and configure minimum stock.",
+    "submitCreate": "Create Product",
+    "validationError": "Please fill in SKU, name, category and valid amounts."
+  }
 }

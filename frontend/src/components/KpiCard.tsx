@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
@@ -7,20 +7,60 @@ import { BentoCard } from '../theme/BentoCard';
 interface KpiCardProps {
   title: string;
   value: string;
+  numericValue?: number;
+  formatValue?: (val: number) => string;
   subtitle: string;
   badgeText: string;
   gradientColors: readonly [string, string];
   sparklinePoints: number[];
+  onPress?: () => void;
+  delayMs?: number;
 }
 
 export const KpiCard: React.FC<KpiCardProps> = ({
   title,
   value,
+  numericValue,
+  formatValue,
   subtitle,
   badgeText,
   gradientColors,
   sparklinePoints,
+  onPress,
+  delayMs = 0,
 }) => {
+  const [displayValue, setDisplayValue] = useState<string>(
+    numericValue !== undefined && formatValue ? formatValue(0) : value
+  );
+
+  useEffect(() => {
+    if (numericValue === undefined || !formatValue) {
+      setDisplayValue(value);
+      return;
+    }
+
+    const duration = 950;
+    const startTime = Date.now();
+    let frameId = 0;
+
+    const tick = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = numericValue * eased;
+      setDisplayValue(formatValue(current));
+
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        setDisplayValue(formatValue(numericValue));
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [numericValue, formatValue, value]);
+
   const width = 96;
   const height = 34;
   const maxVal = Math.max(...sparklinePoints, 1);
@@ -36,7 +76,12 @@ export const KpiCard: React.FC<KpiCardProps> = ({
     .join(' ');
 
   return (
-    <BentoCard gradientColors={gradientColors} style={styles.card}>
+    <BentoCard
+      gradientColors={gradientColors}
+      style={styles.card}
+      onPress={onPress}
+      delayMs={delayMs}
+    >
       <View style={styles.headerRow}>
         <Text style={styles.title}>{title}</Text>
         <View style={styles.badge}>
@@ -44,7 +89,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
         </View>
       </View>
 
-      <Text style={styles.value}>{value}</Text>
+      <Text style={styles.value}>{displayValue}</Text>
 
       <View style={styles.footerRow}>
         <Text style={styles.subtitle}>{subtitle}</Text>

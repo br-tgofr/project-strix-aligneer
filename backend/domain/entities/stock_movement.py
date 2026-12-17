@@ -12,7 +12,7 @@ class MovementType(str, Enum):
     OUT = "OUT"
 
 
-@dataclass(slots=True)
+@dataclass
 class StockMovement:
     """Domain entity representing an inventory entry or exit movement."""
 

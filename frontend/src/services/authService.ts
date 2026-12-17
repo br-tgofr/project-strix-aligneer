@@ -23,3 +23,10 @@ export async function loginWithCredentials(
     body: { email, password },
   });
 }
+
+export async function getAuthenticatedProfile(token: string): Promise<AuthUser> {
+  return apiRequest<AuthUser>('/auth/me', {
+    method: 'GET',
+    token,
+  });
+}

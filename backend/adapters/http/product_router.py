@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import List
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, Query, status
 
@@ -21,7 +21,7 @@ product_router = APIRouter(prefix="/products", tags=["Products & Stock"])
 
 @product_router.get("", response_model=List[ProductResponse])
 async def list_products(
-    search: str | None = Query(default=None, max_length=100),
+    search: Optional[str] = Query(default=None, max_length=100),
     _: AuthenticatedUser = Depends(get_current_user),
     product_service: ProductService = Depends(get_product_service),
 ) -> List[ProductResponse]:

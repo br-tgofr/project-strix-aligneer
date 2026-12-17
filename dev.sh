@@ -6,9 +6,18 @@ BACKEND_DIR="$ROOT_DIR/backend"
 FRONTEND_DIR="$ROOT_DIR/frontend"
 
 FRONTEND_MODE="web"
-if [[ "${1:-}" == "--mobile" ]]; then
-  FRONTEND_MODE="mobile"
-fi
+FORCE_INSTALL=false
+
+for arg in "$@"; do
+  case "$arg" in
+    --mobile)
+      FRONTEND_MODE="mobile"
+      ;;
+    --install)
+      FORCE_INSTALL=true
+      ;;
+  esac
+done
 
 BACKEND_PID=""
 FRONTEND_PID=""
@@ -39,17 +48,27 @@ if [[ ! -f "$FRONTEND_DIR/.env.local" && -f "$FRONTEND_DIR/.env.example" ]]; the
   echo "[frontend] Criado .env.local a partir de .env.example"
 fi
 
+# Bootstrap Backend virtualenv & dependencies if missing
+if [[ ! -x "$BACKEND_DIR/.venv/bin/uvicorn" || "$FORCE_INSTALL" == true ]]; then
+  echo "[backend] Configurando ambiente virtual (.venv) e instalando dependências..."
+  if [[ ! -d "$BACKEND_DIR/.venv" ]]; then
+    python3 -m venv "$BACKEND_DIR/.venv"
+  fi
+  "$BACKEND_DIR/.venv/bin/pip" install --upgrade pip
+  "$BACKEND_DIR/.venv/bin/pip" install -r "$BACKEND_DIR/requirements.txt"
+fi
+
+# Bootstrap Frontend node_modules if missing
+if [[ ! -d "$FRONTEND_DIR/node_modules" || "$FORCE_INSTALL" == true ]]; then
+  echo "[frontend] Instalando dependências Node (npm install)..."
+  (cd "$FRONTEND_DIR" && npm install)
+fi
+
 # Start Backend
 echo "Iniciando Backend (FastAPI) em http://localhost:8000 ..."
 (
   cd "$BACKEND_DIR"
-  if [[ -x "$BACKEND_DIR/.venv/bin/uvicorn" ]]; then
-    exec "$BACKEND_DIR/.venv/bin/uvicorn" main:app --reload --host 0.0.0.0 --port 8000
-  elif command -v uvicorn >/dev/null 2>&1; then
-    exec uvicorn main:app --reload --host 0.0.0.0 --port 8000
-  else
-    exec python3 -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
-  fi
+  exec "$BACKEND_DIR/.venv/bin/uvicorn" main:app --reload --host 0.0.0.0 --port 8000
 ) &
 BACKEND_PID=$!
 

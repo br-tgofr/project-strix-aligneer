@@ -23,6 +23,10 @@ interface LoginScreenProps {
   onLoginSuccess: (user: AuthUser, token: string) => void;
 }
 
+const DEMO_EMAIL = process.env.EXPO_PUBLIC_DEMO_EMAIL ?? '';
+const DEMO_PASSWORD = process.env.EXPO_PUBLIC_DEMO_PASSWORD ?? '';
+const HAS_DEMO_CREDENTIALS = Boolean(DEMO_EMAIL && DEMO_PASSWORD);
+
 export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const { t: tAuth } = useTranslation('auth');
   const { t: tCommon } = useTranslation('common');
@@ -33,8 +37,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleQuickFill = () => {
-    setEmail('admin@erpestoque.local');
-    setPassword('Admin@123');
+    setEmail(DEMO_EMAIL);
+    setPassword(DEMO_PASSWORD);
     setErrorMessage(null);
   };
 
@@ -58,22 +62,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             : error.message
         );
       } else {
-        // Fallback demo mode when local backend is not started yet
-        if (
-          email.trim().toLowerCase() === 'admin@erpestoque.local' &&
-          password === 'Admin@123'
-        ) {
-          onLoginSuccess(
-            {
-              id: 'usr-admin-001',
-              full_name: 'Administrador ERP',
-              email: 'admin@erpestoque.local',
-              role: 'admin',
-            },
-            'local-demo-token'
-          );
-          return;
-        }
         setErrorMessage(tCommon('errors.network'));
       }
     } finally {
@@ -100,7 +88,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
           </View>
 
           <View style={styles.centerContainer}>
-            <BentoCard padding={28} style={styles.loginCard}>
+            <BentoCard padding={28} hoverable={false} style={styles.loginCard}>
               <Text style={styles.title}>{tAuth('title')}</Text>
               <Text style={styles.subtitle}>{tAuth('subtitle')}</Text>
 
@@ -151,12 +139,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 )}
               </Pressable>
 
-              <View style={styles.demoFooter}>
-                <Text style={styles.demoHint}>{tAuth('demoHint')}</Text>
-                <Pressable onPress={handleQuickFill}>
-                  <Text style={styles.demoLink}>{tAuth('demoQuickFill')}</Text>
-                </Pressable>
-              </View>
+              {HAS_DEMO_CREDENTIALS ? (
+                <View style={styles.demoFooter}>
+                  <Pressable onPress={handleQuickFill}>
+                    <Text style={styles.demoLink}>{tAuth('demoQuickFill')}</Text>
+                  </Pressable>
+                </View>
+              ) : null}
             </BentoCard>
           </View>
         </ScrollView>

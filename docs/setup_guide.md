@@ -55,5 +55,5 @@ npx expo start --web
 npx expo start
 ```
 
-> **Credenciais de demonstração (ambiente local):**  
-> Usuário padrão configurado para testes iniciais: `admin@erpestoque.local` / `Admin@123` (ou via endpoint `/api/v1/auth/login`).
+> **Credenciais locais:**  
+> Definidas via `SEED_ADMIN_EMAIL` e `SEED_ADMIN_PASSWORD` em `backend/.env.local` (ou via endpoint `/api/v1/auth/login`).

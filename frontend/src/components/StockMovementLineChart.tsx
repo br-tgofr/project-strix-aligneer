@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Line, Path } from 'react-native-svg';
 
 import { BentoCard } from '../theme/BentoCard';
@@ -40,9 +40,16 @@ function buildPath(points: number[], width: number, height: number, maxVal: numb
     .join(' ');
 }
 
-export const StockMovementLineChart: React.FC = () => {
+interface StockMovementLineChartProps {
+  delayMs?: number;
+}
+
+export const StockMovementLineChart: React.FC<StockMovementLineChartProps> = ({
+  delayMs = 180,
+}) => {
   const { t } = useTranslation('dashboard');
   const [period, setPeriod] = useState<PeriodKey>('month');
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
 
   const periodOptions: PillTabOption<PeriodKey>[] = [
     { key: 'week', label: t('charts.periods.week') },
@@ -59,7 +66,7 @@ export const StockMovementLineChart: React.FC = () => {
   const outboundPath = buildPath(activeSeries.outbound, svgWidth, svgHeight, maxVal);
 
   return (
-    <BentoCard style={styles.card}>
+    <BentoCard style={styles.card} delayMs={delayMs}>
       <View style={styles.headerRow}>
         <View style={styles.titleBlock}>
           <Text style={styles.title}>{t('charts.movementsTitle')}</Text>
@@ -68,20 +75,34 @@ export const StockMovementLineChart: React.FC = () => {
         <PillTabs
           options={periodOptions}
           activeKey={period}
-          onSelect={setPeriod}
+          onSelect={(next) => {
+            setSelectedIdx(null);
+            setPeriod(next);
+          }}
           compact
         />
       </View>
 
       <View style={styles.legendRow}>
-        <View style={styles.legendItem}>
-          <View style={[styles.dot, { backgroundColor: '#10B981' }]} />
-          <Text style={styles.legendText}>{t('charts.inboundLegend')}</Text>
+        <View style={styles.legendGroup}>
+          <View style={styles.legendItem}>
+            <View style={[styles.dot, { backgroundColor: '#10B981' }]} />
+            <Text style={styles.legendText}>{t('charts.inboundLegend')}</Text>
+          </View>
+          <View style={styles.legendItem}>
+            <View style={[styles.dot, { backgroundColor: '#7C3AED' }]} />
+            <Text style={styles.legendText}>{t('charts.outboundLegend')}</Text>
+          </View>
         </View>
-        <View style={styles.legendItem}>
-          <View style={[styles.dot, { backgroundColor: '#7C3AED' }]} />
-          <Text style={styles.legendText}>{t('charts.outboundLegend')}</Text>
-        </View>
+
+        {selectedIdx !== null ? (
+          <View style={styles.tooltipPill}>
+            <Text style={styles.tooltipText}>
+              {activeSeries.labels[selectedIdx]}: +{activeSeries.inbound[selectedIdx]} / −
+              {activeSeries.outbound[selectedIdx]}
+            </Text>
+          </View>
+        ) : null}
       </View>
 
       <View style={styles.chartContainer}>
@@ -117,20 +138,56 @@ export const StockMovementLineChart: React.FC = () => {
           {activeSeries.inbound.map((val, idx) => {
             const x = 12 + (idx / Math.max(activeSeries.inbound.length - 1, 1)) * (svgWidth - 24);
             const y = svgHeight - 14 - (val / maxVal) * (svgHeight - 28);
-            return <Circle key={`in-${idx}`} cx={x} cy={y} r={4} fill="#10B981" />;
+            const isSelected = selectedIdx === idx;
+            return (
+              <Circle
+                key={`in-${idx}`}
+                cx={x}
+                cy={y}
+                r={isSelected ? 6 : 4}
+                fill="#10B981"
+                stroke="#FFFFFF"
+                strokeWidth={isSelected ? 2 : 0}
+              />
+            );
           })}
           {activeSeries.outbound.map((val, idx) => {
             const x = 12 + (idx / Math.max(activeSeries.outbound.length - 1, 1)) * (svgWidth - 24);
             const y = svgHeight - 14 - (val / maxVal) * (svgHeight - 28);
-            return <Circle key={`out-${idx}`} cx={x} cy={y} r={4} fill="#7C3AED" />;
+            const isSelected = selectedIdx === idx;
+            return (
+              <Circle
+                key={`out-${idx}`}
+                cx={x}
+                cy={y}
+                r={isSelected ? 6 : 4}
+                fill="#7C3AED"
+                stroke="#FFFFFF"
+                strokeWidth={isSelected ? 2 : 0}
+              />
+            );
           })}
         </Svg>
         <View style={styles.xAxisRow}>
-          {activeSeries.labels.map((label) => (
-            <Text key={label} style={styles.xAxisLabel}>
-              {label}
-            </Text>
-          ))}
+          {activeSeries.labels.map((label, idx) => {
+            const isSelected = selectedIdx === idx;
+            return (
+              <Pressable
+                key={label}
+                onPress={() => setSelectedIdx((prev) => (prev === idx ? null : idx))}
+                style={[styles.xAxisPill, isSelected && styles.xAxisPillActive]}
+              >
+                <Text
+                  style={[
+                    styles.xAxisLabel,
+                    isSelected && styles.xAxisLabelActive,
+                  ]}
+                >
+                  {label}
+                </Text>
+              </Pressable>
+            );
+          })}
         </View>
       </View>
     </BentoCard>
@@ -165,9 +222,15 @@ const styles = StyleSheet.create({
   },
   legendRow: {
     flexDirection: 'row',
-    gap: 16,
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginTop: 12,
     marginBottom: 8,
+    minHeight: 24,
+  },
+  legendGroup: {
+    flexDirection: 'row',
+    gap: 16,
   },
   legendItem: {
     flexDirection: 'row',
@@ -184,18 +247,41 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: themeTokens.colors.textSecondary,
   },
+  tooltipPill: {
+    backgroundColor: themeTokens.colors.pillActiveBg,
+    borderRadius: themeTokens.radii.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  tooltipText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '700',
+  },
   chartContainer: {
     marginTop: 4,
   },
   xAxisRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     marginTop: 4,
+  },
+  xAxisPill: {
+    borderRadius: themeTokens.radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  xAxisPillActive: {
+    backgroundColor: 'rgba(15, 23, 42, 0.08)',
   },
   xAxisLabel: {
     fontSize: 11,
     color: themeTokens.colors.textMuted,
     fontWeight: '500',
+  },
+  xAxisLabelActive: {
+    color: themeTokens.colors.textPrimary,
+    fontWeight: '700',
   },
 });

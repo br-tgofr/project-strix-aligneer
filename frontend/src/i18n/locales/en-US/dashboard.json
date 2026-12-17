@@ -31,5 +31,17 @@
     "registerOutbound": "Record Outbound",
     "newProduct": "Add Product",
     "criticalAlert": "{{count}} products need restocking this week."
+  },
+  "notifications": {
+    "title": "Stock Alerts",
+    "empty": "No critical low-stock products right now.",
+    "restockAction": "Restock",
+    "currentVsMin": "Current: {{current}} / Min: {{min}}"
+  },
+  "suppliers": {
+    "title": "Approved Suppliers",
+    "subtitle": "Active partners linked to inventory categories",
+    "categoryLabel": "Primary category",
+    "leadTime": "Avg. lead time: {{days}} days"
   }
 }

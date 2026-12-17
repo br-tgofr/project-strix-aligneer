@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 
-@dataclass(slots=True)
+@dataclass
 class Supplier:
     """Domain entity representing a product supplier."""
 

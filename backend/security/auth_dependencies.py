@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Tuple
+from typing import Callable, Optional, Tuple
 
 from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -13,7 +13,7 @@ from security.jwt_handler import decode_access_token
 _bearer_scheme = HTTPBearer(auto_error=False)
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class AuthenticatedUser:
     """Lightweight user context extracted from a verified JWT token."""
 
@@ -24,7 +24,7 @@ class AuthenticatedUser:
 
 
 async def get_current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(_bearer_scheme),
 ) -> AuthenticatedUser:
     """Validate Bearer JWT token and return the authenticated user context."""
     if credentials is None or not credentials.credentials:

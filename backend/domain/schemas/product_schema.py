@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
-from typing import List
+from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -19,7 +19,7 @@ class ProductCreateRequest(BaseModel):
     sale_price: Decimal = Field(ge=Decimal("0.00"))
     initial_quantity: int = Field(default=0, ge=0)
     min_stock_level: int = Field(default=5, ge=0)
-    supplier_id: str | None = None
+    supplier_id: Optional[str] = None
     unit_of_measure: str = Field(default="UN", min_length=1, max_length=16)
 
 
@@ -36,7 +36,7 @@ class ProductResponse(BaseModel):
     min_stock_level: int
     is_low_stock: bool
     total_cost_value: Decimal
-    supplier_id: str | None
+    supplier_id: Optional[str]
     unit_of_measure: str
     is_active: bool
     created_at: datetime
@@ -50,7 +50,7 @@ class StockMovementCreateRequest(BaseModel):
     movement_type: MovementType
     quantity: int = Field(gt=0)
     reason: str = Field(min_length=3, max_length=255)
-    reference_document: str | None = Field(default=None, max_length=100)
+    reference_document: Optional[str] = Field(default=None, max_length=100)
 
 
 class StockMovementResponse(BaseModel):
@@ -62,7 +62,7 @@ class StockMovementResponse(BaseModel):
     quantity: int
     reason: str
     performed_by: str
-    reference_document: str | None
+    reference_document: Optional[str]
     created_at: datetime
 
 

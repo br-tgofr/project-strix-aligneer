@@ -13,7 +13,7 @@ class UserRole(str, Enum):
     OPERATOR = "operator"
 
 
-@dataclass(slots=True)
+@dataclass
 class User:
     """Domain entity representing an authenticated ERP user."""
 
