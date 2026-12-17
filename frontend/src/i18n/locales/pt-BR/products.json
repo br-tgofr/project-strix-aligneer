@@ -1,0 +1,25 @@
+{
+  "title": "Catálogo de Produtos",
+  "subtitle": "{{count}} itens ativos no inventário",
+  "newProductButton": "+ Novo Produto",
+  "sku": "SKU",
+  "name": "Nome do Produto",
+  "category": "Categoria",
+  "currentQuantity": "Qtd. Atual",
+  "minStockLevel": "Estoque Mínimo",
+  "unitCost": "Custo Unitário",
+  "salePrice": "Preço de Venda",
+  "initialQuantity": "Qtd. Inicial",
+  "unitOfMeasure": "Unidade",
+  "statusLow": "Crítico",
+  "statusHealthy": "Normal",
+  "empty": "Nenhum produto encontrado para o filtro atual.",
+  "quickInbound": "+ Entrada",
+  "quickOutbound": "- Saída",
+  "modal": {
+    "createTitle": "Cadastrar Novo Produto",
+    "createSubtitle": "Adicione um item ao catálogo e defina seu estoque mínimo.",
+    "submitCreate": "Cadastrar Produto",
+    "validationError": "Preencha SKU, nome, categoria e valores válidos."
+  }
+}

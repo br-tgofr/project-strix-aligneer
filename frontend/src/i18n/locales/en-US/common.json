@@ -1,0 +1,25 @@
+{
+  "appName": "Strix ERP",
+  "appSubtitle": "Smart Inventory Management",
+  "nav": {
+    "overview": "Overview",
+    "products": "Products",
+    "movements": "Movements",
+    "suppliers": "Suppliers"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "searchPlaceholder": "Search SKU, product or category...",
+    "notifications": "Notifications",
+    "logout": "Sign out"
+  },
+  "language": {
+    "ptBR": "PT-BR",
+    "enUS": "EN-US"
+  },
+  "errors": {
+    "generic": "An unexpected error occurred. Please try again.",
+    "network": "Could not connect to the server."
+  }
+}

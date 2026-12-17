@@ -1,0 +1,21 @@
+{
+  "title": "Stock Movements",
+  "subtitle": "Recent inbound and outbound history",
+  "inbound": "Inbound",
+  "outbound": "Outbound",
+  "all": "All",
+  "product": "Product",
+  "quantity": "Quantity",
+  "reason": "Reason",
+  "reasonPlaceholder": "e.g. Supplier purchase, sale or adjustment",
+  "referenceDocument": "Reference Doc (optional)",
+  "referencePlaceholder": "e.g. INV-1042",
+  "empty": "No stock movements found for this filter.",
+  "modal": {
+    "inboundTitle": "Record Stock Inbound",
+    "outboundTitle": "Record Stock Outbound",
+    "selectProduct": "Select product",
+    "submitMovement": "Confirm Movement",
+    "validationError": "Select a product, enter quantity > 0 and a reason."
+  }
+}
