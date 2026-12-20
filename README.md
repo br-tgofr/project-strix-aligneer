@@ -95,3 +95,9 @@ Press `Ctrl+C` to gracefully stop both servers.
 - [Design System (Aurora UI + Bento Box)](docs/design_system.md)
 - [ERP Business Rules](docs/business_rules.md)
 - [Detailed Setup Guide](docs/setup_guide.md)
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
