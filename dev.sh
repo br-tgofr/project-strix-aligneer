@@ -37,17 +37,6 @@ cleanup() {
 
 trap cleanup EXIT INT TERM
 
-# Ensure .env.local files exist
-if [[ ! -f "$BACKEND_DIR/.env.local" && -f "$BACKEND_DIR/.env.example" ]]; then
-  cp "$BACKEND_DIR/.env.example" "$BACKEND_DIR/.env.local"
-  echo "[backend] Criado .env.local a partir de .env.example"
-fi
-
-if [[ ! -f "$FRONTEND_DIR/.env.local" && -f "$FRONTEND_DIR/.env.example" ]]; then
-  cp "$FRONTEND_DIR/.env.example" "$FRONTEND_DIR/.env.local"
-  echo "[frontend] Criado .env.local a partir de .env.example"
-fi
-
 # Bootstrap Backend virtualenv & dependencies if missing
 if [[ ! -x "$BACKEND_DIR/.venv/bin/uvicorn" || "$FORCE_INSTALL" == true ]]; then
   echo "[backend] Configurando ambiente virtual (.venv) e instalando dependências..."
