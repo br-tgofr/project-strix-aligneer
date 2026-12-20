@@ -27,7 +27,8 @@ class AppSettings(BaseSettings):
         "http://localhost:3000",
     ]
 
-    database_url: str = "sqlite+aiosqlite:///./erp_stock.db"
+    db_backend: str = "sqlite"
+    database_url: str = "sqlite:///./erp_stock.db"
     mongodb_username: str = ""
     mongodb_password: str = ""
     mongodb_uri: str = ""
