@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import logging
+import secrets
 from functools import lru_cache
 from pathlib import Path
 from typing import List, Union
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from typing_extensions import Annotated
 
@@ -36,7 +38,7 @@ class AppSettings(BaseSettings):
     mongodb_auth_source: str = ""
     mongodb_auth_mechanism: str = ""
 
-    jwt_secret_key: str
+    jwt_secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(32))
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = 60
 
